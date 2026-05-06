@@ -6,6 +6,7 @@
 
 [![npm version](https://img.shields.io/npm/v/competitive-intel-mcp.svg?style=for-the-badge&color=CB3837)](https://www.npmjs.com/package/competitive-intel-mcp)
 [![npm downloads](https://img.shields.io/npm/dm/competitive-intel-mcp.svg?style=for-the-badge&color=CB3837)](https://www.npmjs.com/package/competitive-intel-mcp)
+[![GitHub stars](https://img.shields.io/github/stars/danishashko/competitive-intel-mcp?style=for-the-badge&color=181717&logo=github)](https://github.com/danishashko/competitive-intel-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -274,7 +275,7 @@ competitive-intel-mcp report
 
 ```bash
 # Clone the repo
-git clone https://github.com/danielshashko/competitive-intel-mcp.git
+git clone https://github.com/danishashko/competitive-intel-mcp.git
 cd competitive-intel-mcp
 
 # Install dependencies
