@@ -327,15 +327,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ---
 
-## 👨‍💻 Creator
-
-**Daniel Shashko**
-
-- 🌐 [LinkedIn](https://www.linkedin.com/in/daniel-shashko/)
-- 💼 Building marketing intelligence tools: GEO/AEO/SEO trackers, competitor intel, MCP servers, web scraping pipelines
-- 🛠️ Primary stacks: Python (data pipelines) · TypeScript/Node.js (CLI tools, MCP servers, Next.js dashboards)
-
-If this tool saved you time, please ⭐ star the repo and share it with your network!
+By [Daniel Shashko](https://www.linkedin.com/in/daniel-shashko/)
 
 ---
 
