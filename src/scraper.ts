@@ -22,7 +22,7 @@ export class Scraper {
     });
 
     if (!res.ok) {
-      throw new Error(`Bright Data scrape error: ${res.status} ${res.statusText}`);
+      throw new Error(`Scrape error: ${res.status} ${res.statusText}`);
     }
 
     const json = (await res.json()) as Record<string, unknown>;

@@ -6,12 +6,11 @@
 
 [![npm version](https://img.shields.io/npm/v/competitive-intel-mcp.svg?style=for-the-badge&color=CB3837)](https://www.npmjs.com/package/competitive-intel-mcp)
 [![npm downloads](https://img.shields.io/npm/dm/competitive-intel-mcp.svg?style=for-the-badge&color=CB3837)](https://www.npmjs.com/package/competitive-intel-mcp)
-[![GitHub stars](https://img.shields.io/github/stars/danishashko/competitive-intel-mcp?style=for-the-badge&color=181717&logo=github)](https://github.com/danishashko/competitive-intel-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-A production-ready **Model Context Protocol (MCP)** server that gives AI agents real-time competitive intelligence superpowers. Built for marketers, SEO teams, and growth hackers who want to automate competitor tracking at scale.
+A production-ready **Model Context Protocol (MCP)** server that gives AI agents real-time competitive intelligence superpowers. Built for marketers, e-commerce teams, and growth hackers who want to automate competitor tracking at scale.
 
 [**🚀 Quick Start**](#quick-start) · [**📖 Documentation**](#documentation) · [**🔧 API Reference**](#api-reference) · [**💡 Examples**](#examples)
 
@@ -24,7 +23,7 @@ A production-ready **Model Context Protocol (MCP)** server that gives AI agents 
 | Feature | Description | Status |
 |---------|-------------|--------|
 | 🏢 **Competitor Tracking** | Register competitors by domain and build rich profiles | ✅ Ready |
-| 🔍 **SERP Monitoring** | Check Google rankings via Bright Data or DataForSEO APIs | ✅ Ready |
+| 🔍 **SERP Monitoring** | Check Google rankings via scraping APIs | ✅ Ready |
 | 🕷️ **Page Scraping** | Extract content from competitor pages with bot protection bypass | ✅ Ready |
 | 🧠 **Knowledge Graphs** | Store entities and relationships per competitor (products, tech, people) | ✅ Ready |
 | 📈 **Ranking History** | Track position changes over time with trend analysis | ✅ Ready |
@@ -69,13 +68,13 @@ Add to your **Claude Desktop**, **Cursor**, **Windsurf**, or any MCP client:
 
 ```bash
 # Add your first competitor
-competitive-intel-mcp add-competitor -n "Bright Data" -d brightdata.com --notes "Proxy leader"
+competitive-intel-mcp add-competitor -n "Shopify" -d shopify.com --notes "E-commerce platform leader"
 
 # Track a keyword
-competitive-intel-mcp add-topic -k "web scraping API"
+competitive-intel-mcp add-topic -k "best ecommerce platform"
 
 # Check live SERP rankings
-competitive-intel-mcp check-serp -k "web scraping API" --depth 10
+competitive-intel-mcp check-serp -k "best ecommerce platform" --depth 10
 
 # Generate a full report
 competitive-intel-mcp report
@@ -88,24 +87,24 @@ import { GraphStore, SerpEngine, Scraper, createServer } from 'competitive-intel
 
 // Track competitors
 const store = new GraphStore();
-const competitor = store.addCompetitor('Bright Data', 'brightdata.com', 'Proxy leader');
+const competitor = store.addCompetitor('Shopify', 'shopify.com', 'E-commerce platform');
 
 // Check SERP rankings
 const serp = new SerpEngine();
-const results = await serp.checkSerp('web scraping API', 10);
+const results = await serp.checkSerp('best ecommerce platform', 10);
 
 // Scrape competitor pages
 const scraper = new Scraper();
-const page = await scraper.scrapePage('https://brightdata.com/pricing');
+const page = await scraper.scrapePage('https://shopify.com/pricing');
 
 // Build knowledge graph
 store.storeEntities(competitor.id, [
-  { name: 'Web Unlocker', type: 'product' },
-  { name: 'Node.js', type: 'technology' },
+  { name: 'Shopify Plus', type: 'product' },
+  { name: 'Ruby on Rails', type: 'technology' },
 ]);
 
 store.linkEntities(competitor.id, [
-  { source: 'Web Unlocker', target: 'Node.js', type: 'built_on' },
+  { source: 'Shopify Plus', target: 'Ruby on Rails', type: 'built_on' },
 ]);
 
 // Start MCP server
@@ -120,17 +119,15 @@ await createServer();
 
 Set these to enable live SERP and scraping (optional — works in demo mode without them):
 
-| Variable | Service | Description |
-|----------|---------|-------------|
-| `BRIGHTDATA_API_KEY` | [Bright Data](https://brightdata.com) | Proxy & web scraping API key |
-| `DATAFORSEO_LOGIN` | [DataForSEO](https://dataforseo.com) | SERP & keyword data login |
-| `DATAFORSEO_PASSWORD` | [DataForSEO](https://dataforseo.com) | SERP & keyword data password |
+| Variable | Description |
+|----------|-------------|
+| `BRIGHTDATA_API_KEY` | API key for proxy & web scraping |
+| `BRIGHTDATA_GEO_LOCATION` | Geo-location for SERP (default: `us`) |
 
 ```bash
 # Add to your ~/.bashrc, ~/.zshrc, or .env file
 export BRIGHTDATA_API_KEY="your-api-key"
-export DATAFORSEO_LOGIN="your-login"
-export DATAFORSEO_PASSWORD="your-password"
+export BRIGHTDATA_GEO_LOCATION="us"
 ```
 
 > **Note:** Without API keys, the server runs in **demo mode** with simulated SERP results. Perfect for testing and development.
@@ -199,22 +196,22 @@ When connected to an MCP client, these tools become available to your AI assista
 
 ```bash
 competitive-intel-mcp add-competitor \
-  -n "Oxylabs" \
-  -d oxylabs.io \
-  --notes "Enterprise proxy provider, 100M+ residential IPs"
+  -n "BigCommerce" \
+  -d bigcommerce.com \
+  --notes "E-commerce platform competitor, strong B2B features"
 ```
 
 ### Example 2: Monitor SERP for Multiple Keywords
 
 ```bash
 # Add keywords
-competitive-intel-mcp add-topic -k "residential proxies"
-competitive-intel-mcp add-topic -k "web scraping API"
-competitive-intel-mcp add-topic -k "SERP scraping"
+competitive-intel-mcp add-topic -k "best ecommerce platform"
+competitive-intel-mcp add-topic -k "online store builder"
+competitive-intel-mcp add-topic -k "dropshipping tools"
 
 # Check rankings
-competitive-intel-mcp check-serp -k "residential proxies" --depth 20
-competitive-intel-mcp check-serp -k "web scraping API" --depth 20
+competitive-intel-mcp check-serp -k "best ecommerce platform" --depth 20
+competitive-intel-mcp check-serp -k "online store builder" --depth 20
 ```
 
 ### Example 3: Build a Knowledge Graph
@@ -223,10 +220,10 @@ After scraping a competitor's page, store what you learned:
 
 ```bash
 # First, scrape the page
-competitive-intel-mcp scrape -u https://brightdata.com/products/web-unlocker
+competitive-intel-mcp scrape -u https://example-competitor.com/products
 
-# Then add entities
-competitive-intel-mcp add-competitor -n "Bright Data" -d brightdata.com
+# Then add the competitor
+competitive-intel-mcp add-competitor -n "Example Store" -d example-competitor.com
 
 # Store entities (via MCP tool or programmatic API)
 ```
@@ -235,9 +232,9 @@ competitive-intel-mcp add-competitor -n "Bright Data" -d brightdata.com
 
 ```bash
 # Run this every Monday
-competitive-intel-mcp check-serp -k "web scraping API"
-competitive-intel-mcp check-serp -k "residential proxies"
-competitive-intel-mcp check-serp -k "SERP API"
+competitive-intel-mcp check-serp -k "best ecommerce platform"
+competitive-intel-mcp check-serp -k "online store builder"
+competitive-intel-mcp check-serp -k "dropshipping tools"
 
 # Generate report
 competitive-intel-mcp report
@@ -256,8 +253,8 @@ competitive-intel-mcp report
 │              competitive-intel-mcp Server                   │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
 │  │  GraphStore │  │ SerpEngine  │  │      Scraper        │ │
-│  │  (JSON)     │  │ (Bright/Data│  │  (Bright Data API)  │ │
-│  │             │  │  ForSEO)    │  │                     │ │
+│  │  (JSON)     │  │ (API/Demo)  │  │  (API/Demo)         │ │
+│  │             │  │             │  │                     │ │
 │  └─────────────┘  └─────────────┘  └─────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -267,7 +264,7 @@ competitive-intel-mcp report
 - **Language:** TypeScript 5.0+
 - **Protocol:** Model Context Protocol (MCP) SDK
 - **Storage:** Local JSON files
-- **APIs:** Bright Data, DataForSEO (optional)
+- **APIs:** Optional external scraping APIs
 
 ---
 
@@ -298,8 +295,7 @@ npm test
 - [x] Core MCP server with 13 tools
 - [x] CLI interface
 - [x] Programmatic API
-- [x] Bright Data integration
-- [x] DataForSEO integration
+- [x] External API integration
 - [x] Local JSON storage
 - [ ] SQLite backend option
 - [ ] Scheduled monitoring (cron)
@@ -337,7 +333,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 - 🌐 [LinkedIn](https://www.linkedin.com/in/daniel-shashko/)
 - 💼 Building marketing intelligence tools: GEO/AEO/SEO trackers, competitor intel, MCP servers, web scraping pipelines
-- 🛠️ Primary stacks: Python (data pipelines, Bright Data APIs) · TypeScript/Node.js (CLI tools, MCP servers, Next.js dashboards)
+- 🛠️ Primary stacks: Python (data pipelines) · TypeScript/Node.js (CLI tools, MCP servers, Next.js dashboards)
 
 If this tool saved you time, please ⭐ star the repo and share it with your network!
 
