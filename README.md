@@ -115,22 +115,31 @@ await createServer();
 
 ## 🔧 Configuration
 
-### Environment Variables
+### Configuration
 
-Set these to enable live SERP and scraping (optional — works in demo mode without them):
+Add your credentials directly in your MCP client config (e.g. `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "competitive-intel": {
+      "command": "npx",
+      "args": ["-y", "competitive-intel-mcp"],
+      "env": {
+        "BRIGHTDATA_API_KEY": "your-api-key",
+        "BRIGHTDATA_GEO_LOCATION": "us"
+      }
+    }
+  }
+}
+```
 
 | Variable | Description |
 |----------|-------------|
-| `BRIGHTDATA_API_KEY` | API key for proxy & web scraping |
-| `BRIGHTDATA_GEO_LOCATION` | Geo-location for SERP (default: `us`) |
+| `BRIGHTDATA_API_KEY` | Bright Data API key for live SERP and scraping |
+| `BRIGHTDATA_GEO_LOCATION` | Geo for SERP results (default: `us`) |
 
-```bash
-# Add to your ~/.bashrc, ~/.zshrc, or .env file
-export BRIGHTDATA_API_KEY="your-api-key"
-export BRIGHTDATA_GEO_LOCATION="us"
-```
-
-> **Note:** Without API keys, the server runs in **demo mode** with simulated SERP results. Perfect for testing and development.
+> **Note:** Without an API key the server runs in **demo mode** with simulated results — useful for testing.
 
 ### Data Storage
 
