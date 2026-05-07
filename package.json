@@ -1,6 +1,6 @@
 {
   "name": "competitive-intel-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Competitive Intelligence MCP Server — track competitors, monitor SERP rankings, scrape pages, and build knowledge graphs",
   "main": "dist/index.js",
