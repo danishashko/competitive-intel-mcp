@@ -1,8 +1,9 @@
 {
   "name": "competitive-intel-mcp",
-  "version": "0.1.2",
+  "mcpName": "io.github.danishashko/competitive-intel-mcp",
+  "version": "0.1.3",
   "type": "module",
-  "description": "Competitive Intelligence MCP Server — track competitors, monitor SERP rankings, scrape pages, and build knowledge graphs",
+  "description": "Competitive Intelligence MCP: track competitors, monitor SERP rankings, scrape pages, build knowledge graphs.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
