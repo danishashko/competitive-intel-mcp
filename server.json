@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.danishashko/competitive-intel-mcp",
+  "description": "Track competitors, monitor SERP rankings, scrape pages, and build knowledge graphs.",
+  "title": "Competitive Intel",
+  "repository": {
+    "url": "https://github.com/danishashko/competitive-intel-mcp",
+    "source": "github"
+  },
+  "version": "0.1.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "competitive-intel-mcp",
+      "version": "0.1.3",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
